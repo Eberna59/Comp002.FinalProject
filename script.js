@@ -63,3 +63,25 @@ function checkScore() { // Function to check score
         showMessage("Match is a Draw!"); // displays this message that the game is a draw
     }
 };
+
+// Alert to display the winning message
+
+function showMessage(message) {
+    alert(message);
+};
+
+//function to update the score for the winning player
+
+function updateScore(winner) { // updates the winner of the game
+    if (winner === "X") { // statement for if player X wins the game
+        scoreX++; // adds score to player X
+        sessionStorage.setItem("scoreX", scoreX); // saves the score
+        document.getElementById('scoreboard-x').textContent = scoreX; // updates the score on the scoreboard
+    } else {
+        scoreO++ // adds to O player score
+        sessionStorage.setItem("scoreO", scoreO) 
+            document.getElementById("scoreboard-o").textContent = scoreO;
+        
+        
+    }
+};
