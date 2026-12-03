@@ -1,0 +1,2 @@
+Author: Evan Berna
+Purpose: Make a tic tac toe game as our final project and incorporate all the lessions and reading we done to make this a playable game. The game works for two players and will detect who is a winner and also keeps track of scores and can reset once done.
