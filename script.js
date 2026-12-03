@@ -21,3 +21,28 @@ let scoreO = Number(sessionStorage.getItem("scoreO")) || 0; // Sets score to 0 f
 document.getElementById("scoreboard-x").textContent = scoreX;
 
 document.getElementById("scoreboard-o").textContent = scoreO;
+
+// Turn Display 
+
+function updateTurnDisplay() { // function to update players turn
+    document.getElementById("turn").textContent = currentPlayer; // Id name turn to show the current players turn
+
+}
+updateTurnDisplay(); // Execute the function to update turn display
+
+// event listeners for players
+
+const squares = document.querySelectorAll(".game-square"); 
+
+squares.forEach((square, index) => { // function to check for squares on board
+    square.addEventListener("click", () => { // event listener for when a square is clicked
+        if (board[index] !== "" || !gameActive) // checks if the game is active
+            return;
+        board[index] = currentPlayer; // Returns info from the current players click
+        square.textContent = currentPlayer; // return the text conttent of current player
+
+        checkScore(); // checks which players turn it is to return the result of the click
+        currentPlayer = currentPlayer === "X" ? "O" : "X"; // checking to see if the players turn is X player or O player
+        updateTurnDisplay();
+    })
+});
