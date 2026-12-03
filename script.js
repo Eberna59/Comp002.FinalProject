@@ -85,3 +85,13 @@ function updateScore(winner) { // updates the winner of the game
         
     }
 };
+
+// function to reset game
+
+document.getElementById("buton-play-again").addEventListener("click" , () => { // event listener for when the game resets
+    board = ["", "", "", "", "", "", "", "", ""];
+    currentPlayer = "X";
+    gameActive = true; // checks to see if the game is active
+    squares.forEach(square => square.textContent = ""); // should reset the square back 
+    updateTurnDisplay();
+});
