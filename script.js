@@ -46,3 +46,20 @@ squares.forEach((square, index) => { // function to check for squares on board
         updateTurnDisplay();
     })
 });
+
+// function to check the win or a draw
+
+function checkScore() { // Function to check score
+    for (let combination of winCombinations) { // start of for loop on function
+        const [a, b, c] = combination; // Const variable set combo for winning
+        if (board[a] !== "" && board[a] === board[b] && board[b] === board[c]){ // checks to see if cont a and c are equal
+            gameActive = false;
+            showMessage('${board[a]} has won!'); // display a messsage that the player has won
+            updateScore(board[a]); // updates scorebaord for winning player
+            return;
+        }
+    } if (!board.includes("")) { // if the game ends in a tie then this runs
+        gameActive = false;
+        showMessage("Match is a Draw!"); // displays this message that the game is a draw
+    }
+};
