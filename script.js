@@ -42,14 +42,14 @@ squares.forEach((square, index) => { // function to check for squares on board
         board[index] = currentPlayer; // Returns info from the current players click
         square.textContent = currentPlayer; // return the text conttent of current player
 
-        const outcome = checkGameOutcome(); // checks which players turn it is to return the result of the game
+        const outcome = checkGameOutcome(); // checks if the game is a win or draw
 
         if (outcome !== null) { // checks to see if the outcome is not equal to null
             endGame(outcome); 
             
         }
         
-        if (gameActive) { // if the outcome is not null then the game ends
+        if (gameActive) { // switches turns if the game is still active
             currentPlayer = currentPlayer === "X" ? "O" : "X"; // checking to see if the players turn is X player or O player
             updateTurnDisplay();
         }
@@ -85,7 +85,7 @@ function checkGameOutcome() { // function to check the outcome of the game
             showMessage("It's a draw!"); // displays the message for a draw
         } else { // if the outcome is not a draw then it will display the winning player
             updateScore(outcome); // updates the score for the winning player
-            showMessage('${outcome} wins!'); // displays the message for the winning player
+            showMessage(`${outcome} wins!`); // displays the message for the winning player
         }
     }
 
@@ -109,9 +109,9 @@ function updateScore(winner) {
         score = scoreO;
     }
 
-    sessionStorage.setItem('score${winner}', score);
+    sessionStorage.setItem(`score${winner}`, score);
 
-    document.getElementById('scoreboard-${winner.toLowerCase()}').textContent = score;
+    document.getElementById(`scoreboard-${winner.toLowerCase()}`).textContent = score;
 }
 
 // function to reset game
